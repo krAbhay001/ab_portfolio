@@ -1,0 +1,1058 @@
+<title>Abhay Kumar Gupta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Software engineer focused on backend services, distributed systems, cloud and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a living backdrop (drifting colour fields and a node network) sits behind six hash-routed pages. All text lives in the CONTENT block at the top of the script, and the pages are built from it. */
+:root {
+  --bg: #f7f8fc;
+  --fg: #12141b;
+  --muted: #586070;
+  --line: #dfe3ee;
+  --surface: #eef0f7;
+  --accent: #2547d0;
+  --accent2: #0a97a4;
+  --accent-fg: #ffffff;
+  --dot: rgba(37, 71, 208, .13);
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #090b10; --fg: #eaecf2; --muted: #98a0b2; --line: #1e222c; --surface: #12151c;
+    --accent: #8ba4ff; --accent2: #4fd8c8; --accent-fg: #090b10; --dot: rgba(139, 164, 255, .09); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #090b10; --fg: #eaecf2; --muted: #98a0b2; --line: #1e222c; --surface: #12151c;
+  --accent: #8ba4ff; --accent2: #4fd8c8; --accent-fg: #090b10; --dot: rgba(139, 164, 255, .09); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 6rem; }
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
+  background-size: 28px 28px;
+  color: var(--fg);
+  font: 400 16px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--bg);
+}
+::selection { background: var(--accent); color: var(--accent-fg); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[tabindex="-1"]:focus { outline: none; }
+
+#net {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  opacity: .6; transition: opacity .9s var(--ease);
+}
+body[data-page="home"] #net { opacity: 1; }
+
+/* header */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .top { background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+}
+.top-in {
+  max-width: 50rem; margin: 0 auto; display: flex; align-items: center; gap: .6rem 1.5rem;
+  padding-block: .75rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.brand { font-weight: 600; letter-spacing: -.01em; font-size: .95rem; margin-right: auto; }
+.nav { display: flex; align-items: center; gap: 1.5rem; font-size: .875rem; color: var(--muted); }
+.nav a { position: relative; padding-block: .25rem; transition: color .2s; white-space: nowrap; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+}
+.nav a:hover { color: var(--fg); }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
+.nav a[aria-current="page"] { color: var(--fg); }
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex: none;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--fg); cursor: pointer;
+  transition: background .2s, transform .4s var(--ease);
+}
+.theme-btn:hover { background: var(--surface); transform: rotate(25deg); }
+.theme-btn svg { width: 15px; height: 15px; }
+.bar {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transform: scaleX(0); transform-origin: left;
+}
+@media (max-width: 640px) {
+  .top-in { flex-wrap: wrap; }
+  .theme-btn { order: 2; }
+  .nav { order: 3; width: 100%; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+}
+
+/* layout */
+main {
+  position: relative; z-index: 1; max-width: 50rem; margin: 0 auto; min-height: 70vh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { padding-block: clamp(2.5rem, 7vw, 4.5rem) 3rem; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes chIn { from { opacity: 0; transform: translateY(.55em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ping { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
+.page.enter .rv { animation: rise .8s var(--ease) backwards; animation-delay: var(--d, 0ms); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sr { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 42%; }
+  }
+}
+
+.eyebrow { font: 500 .75rem/1.6 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ph { padding-bottom: 2rem; }
+.ph h2 {
+  margin-top: .9rem; font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.1; font-weight: 600;
+  letter-spacing: -.03em; text-wrap: balance;
+}
+.ph .sub { margin-top: .75rem; color: var(--muted); max-width: 34rem; text-wrap: pretty; }
+
+/* hero */
+.live-line { display: inline-flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--muted); }
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); flex: none; }
+.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent2); animation: ping 2.2s ease-out infinite; }
+.hero h1 {
+  margin-top: 1.25rem; font-size: clamp(2.7rem, 9.5vw, 4.6rem); line-height: 1.02; font-weight: 600;
+  letter-spacing: -.045em; text-wrap: balance;
+}
+.hero .w { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; }
+.page.enter .ch { animation: chIn .9s var(--ease) backwards; animation-delay: calc(var(--i) * 30ms + 120ms); }
+.hero .statement { margin-top: 1.25rem; font-size: clamp(1.3rem, 3.8vw, 1.8rem); font-weight: 500; line-height: 1.3; letter-spacing: -.025em; max-width: 34rem; text-wrap: balance; }
+.focus-chips { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.focus-chips .chip { font-size: .85rem; padding: .4rem .95rem; }
+.hero .lead { margin-top: 1rem; max-width: 33rem; color: var(--muted); text-wrap: pretty; }
+.cta-row { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.25rem; border-radius: 8px;
+  background: var(--accent); color: var(--accent-fg); font: 500 .92rem/1.2 var(--font-body); border: 1px solid var(--accent); cursor: pointer;
+  transition: opacity .2s, transform .35s var(--ease), background .2s, box-shadow .3s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -10px var(--accent); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { background: var(--surface); box-shadow: none; }
+.btn.inverse { background: var(--fg); color: var(--bg); border-color: var(--fg); box-shadow: 0 8px 22px -12px var(--fg); }
+.btn.inverse:hover { box-shadow: 0 12px 28px -12px var(--fg); }
+.btn.sm { padding: .4rem .8rem; font-size: .8rem; }
+
+/* connect block */
+.home-sec { padding-top: clamp(3.5rem, 9vw, 5.5rem); }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; }
+.sec-h h2 { font: 500 .75rem/1.6 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.card, .connect { border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+@supports (backdrop-filter: blur(1px)) {
+  .card, .connect { background: color-mix(in srgb, var(--bg) 66%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+.connect { padding: clamp(1.5rem, 5vw, 2.5rem); }
+.connect h3 { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.connect p { margin-top: .6rem; color: var(--muted); max-width: 30rem; text-wrap: pretty; }
+.mail-row {
+  margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem;
+  padding: .7rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; max-width: 34rem;
+}
+.mail-row code { font: 500 .9rem/1.4 var(--font-mono); overflow-wrap: anywhere; min-width: 0; user-select: all; }
+.mail-row .btn { margin-left: auto; }
+.elsewhere { position: relative; padding: clamp(1.5rem, 5vw, 2.25rem); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .elsewhere {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 11%, transparent), color-mix(in srgb, var(--accent2) 9%, transparent));
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  }
+}
+.elsewhere::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.el-title { margin-top: .5rem; font-size: clamp(1.5rem, 4.5vw, 2rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.el-note { margin-top: .6rem; color: var(--muted); max-width: 32rem; text-wrap: pretty; }
+.el-links { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.el-links a {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.05rem; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); font-weight: 500; font-size: .92rem;
+  transition: border-color .2s, color .2s, transform .35s var(--ease), box-shadow .3s;
+}
+.el-links a span { color: var(--muted); transition: transform .3s var(--ease), color .2s; }
+.el-links a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 24px -16px var(--accent); }
+.el-links a:hover span { transform: translate(2px, -2px); color: var(--accent); }
+
+/* shared bits */
+h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; }
+.meta { font: 400 .8rem/1.6 var(--font-mono); color: var(--muted); }
+.bul { margin-top: 1rem; display: grid; gap: .65rem; font-size: .95rem; }
+.bul li { position: relative; padding-left: 1.2rem; text-wrap: pretty; }
+.bul li::before { content: ""; position: absolute; left: 0; top: .85em; width: .55rem; height: 1px; background: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  font: 500 .8rem/1.4 var(--font-mono); padding: .32rem .8rem; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--fg); background: var(--surface); transition: border-color .2s, color .2s, transform .3s var(--ease), background .2s;
+}
+.chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chip.core { border-color: var(--accent); }
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .chip.core {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+  .chip.core:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+}
+.chip.core::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .5rem; border-radius: 50%;
+  background: var(--accent2); vertical-align: middle; position: relative; top: -1px;
+}
+.tags { margin-top: .35rem; font: 400 .78rem/1.6 var(--font-mono); color: var(--muted); }
+
+/* work timeline */
+.tl { position: relative; padding-left: 2.25rem; }
+.tl::before { content: ""; position: absolute; left: .45rem; top: .6rem; bottom: .6rem; width: 1px; background: var(--line); }
+.tl-fill {
+  position: absolute; left: .45rem; top: .6rem; bottom: .6rem; width: 1px; transform-origin: top;
+  background: linear-gradient(var(--accent), var(--accent2));
+}
+.page.enter .tl-fill { animation: grow 1.8s var(--ease) .35s backwards; }
+.tl-item { position: relative; padding-bottom: 2.5rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute; top: .45rem; left: calc(-1.8rem - 6px); width: 13px; height: 13px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.tl-item.now .tl-dot { background: var(--accent2); border-color: var(--accent2); }
+.tl-item.now .tl-dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--accent2); animation: ping 2.2s ease-out infinite; }
+.tl-when { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font: 500 .78rem/1.6 var(--font-mono); letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.badge { display: inline-flex; align-items: center; gap: .4rem; padding: .1rem .55rem; border: 1px solid var(--accent2); color: var(--accent2); border-radius: 999px; font-size: .68rem; letter-spacing: .08em; }
+.tl-item h3 { margin-top: .35rem; font-size: 1.3rem; letter-spacing: -.02em; }
+.tl-item p { margin-top: .4rem; color: var(--muted); max-width: 32rem; text-wrap: pretty; }
+.block { margin-top: clamp(2.75rem, 7vw, 4rem); }
+.block > h3 { font: 500 .75rem/1.6 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+.block > .note { color: var(--muted); font-size: .92rem; margin-bottom: 1.1rem; max-width: 34rem; text-wrap: pretty; }
+.accs { border-bottom: 1px solid var(--line); }
+.acc { border-top: 1px solid var(--line); }
+.acc-btn {
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14px; gap: .25rem 1.5rem; align-items: baseline; width: 100%;
+  padding-block: 1.15rem; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.acc-t { font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; transition: color .2s; }
+.acc-s { color: var(--muted); font-size: .92rem; text-wrap: pretty; min-width: 0; }
+.acc-btn:hover .acc-t { color: var(--accent); }
+.acc-i { position: relative; width: 14px; height: 14px; align-self: center; color: var(--muted); }
+.acc-i::before, .acc-i::after { content: ""; position: absolute; left: 0; top: 6.5px; width: 14px; height: 1px; background: currentColor; transition: transform .35s var(--ease); }
+.acc-i::after { transform: rotate(90deg); }
+.acc.open .acc-i::after { transform: rotate(0); }
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+.acc.open .panel { grid-template-rows: 1fr; }
+.panel-in { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .4s; padding-left: calc(11rem + 1.5rem); }
+.acc.open .panel-in { visibility: visible; transition-delay: 0s; }
+.panel-in p { font-size: .95rem; text-wrap: pretty; max-width: 36rem; }
+.panel-in p + p { margin-top: .6rem; }
+.panel-in .chips { margin-top: .9rem; padding-bottom: 1.4rem; }
+@media (max-width: 640px) {
+  .acc-btn { grid-template-columns: minmax(0, 1fr) 14px; }
+  .acc-s { grid-column: 1 / -1; grid-row: 2; }
+  .panel-in { padding-left: 0; }
+}
+
+/* writing */
+.post { display: block; }
+.post + .post { margin-top: 1rem; }
+.post h3 { font-size: 1.2rem; transition: color .2s; text-wrap: balance; }
+.post:hover h3 { color: var(--accent); }
+.post p { margin-top: .4rem; color: var(--muted); font-size: .92rem; text-wrap: pretty; max-width: 36rem; }
+.post .meta { margin-top: .6rem; display: block; }
+.writing-note { margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
+.writing-note a { color: var(--fg); border-bottom: 1px solid var(--line); transition: border-color .2s, color .2s; }
+.writing-note a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* projects page */
+.cards { display: grid; gap: 1rem; }
+.card { padding: 1.5rem; transition: border-color .3s, transform .5s var(--ease), box-shadow .4s; }
+.card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 18px 40px -26px var(--accent); }
+.card .go { display: inline-block; margin-top: 1.1rem; font-size: .88rem; border-bottom: 1px solid var(--line); transition: border-color .2s, color .2s; }
+.card .go:hover { border-color: var(--accent); color: var(--accent); }
+
+/* about */
+.about-p { max-width: 36rem; text-wrap: pretty; }
+.about-p + .about-p { margin-top: 1rem; }
+.tb .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+@media (max-width: 640px) { .tb .skills { grid-template-columns: minmax(0, 1fr); } }
+.tcard { padding: 1.3rem 1.4rem 1.4rem; }
+.tcard:hover { transform: none; box-shadow: none; }
+.tb .skills dt {
+  display: flex; width: fit-content; margin-bottom: 1rem; padding: .28rem .8rem; border-radius: 999px;
+  font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--line); background: var(--surface);
+}
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .tb .skills dt { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+}
+.tb .chips { gap: .5rem; }
+.legend { display: inline-flex; align-items: center; gap: .5rem; }
+.legend::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); }
+.edu { padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-top: .9rem; }
+.edu + .edu { margin-top: .8rem; }
+.edu-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; }
+.edu h4 { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -.01em; }
+.edu p { margin-top: .3rem; color: var(--muted); font-size: .93rem; }
+.facts { border-bottom: 1px solid var(--line); margin-top: .9rem; }
+.fact { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line); font-size: .95rem; }
+.fact span:first-child { font: 500 .75rem/1.9 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fact span:last-child { text-wrap: pretty; }
+@media (max-width: 560px) { .fact { grid-template-columns: minmax(0, 1fr); } }
+
+/* contact page */
+.contact-lead { max-width: 34rem; text-wrap: pretty; }
+form { margin-top: 2rem; display: grid; gap: 1rem; max-width: 34rem; }
+.field { display: grid; gap: .35rem; }
+.field label { font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.field input, .field textarea {
+  width: 100%; font: 400 .95rem/1.5 var(--font-body); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: .7rem .85rem; transition: border-color .2s, box-shadow .3s;
+}
+.field input:hover, .field textarea:hover { border-color: var(--muted); }
+.field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); outline: none; }
+.field textarea { min-height: 8rem; resize: vertical; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.status { font-size: .85rem; color: var(--muted); min-width: 0; }
+
+/* footer */
+footer {
+  position: relative; z-index: 1; max-width: 50rem; margin: 0 auto; padding-block: 2.5rem 3rem; border-top: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem;
+  font-size: .88rem; color: var(--muted);
+}
+footer strong { color: var(--fg); font-weight: 600; display: block; margin-bottom: .35rem; }
+footer .fh { font: 500 .72rem/1.6 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6rem; }
+footer ul { display: grid; gap: .35rem; }
+footer a { transition: color .2s; }
+footer a:hover { color: var(--accent); }
+footer .copy { font: 400 .75rem/1.6 var(--font-mono); margin-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page.enter .rv, .page.enter .ch, .page.enter .tl-fill { animation: none; }
+  .pulse::after, .tl-item.now .tl-dot::after { animation: none; }
+  * { transition-duration: .01ms !important; }
+}
+</style>
+
+<canvas id="net" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home" id="brand"></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#writing">Writing</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page" data-page="home">
+    <div class="hero">
+      <p class="rv"><span class="live-line"><span class="pulse"></span><span id="c-status"></span></span></p>
+      <h1 id="name" tabindex="-1" data-focus></h1>
+      <p class="statement rv" id="c-statement"></p>
+      <div class="focus-chips rv" id="c-focus"></div>
+      <p class="lead rv" id="c-lead"></p>
+      <div class="cta-row rv">
+        <a class="btn" href="#work">View work</a>
+        <a class="btn inverse" data-resume target="_blank" rel="noopener">Download resume ↓</a>
+        <a class="btn ghost" href="#contact">Let's talk</a>
+      </div>
+    </div>
+
+    <div class="home-sec sr">
+      <div class="sec-h"><h2>Connect</h2></div>
+      <div class="connect">
+        <h3 id="c-connect-title"></h3>
+        <p id="c-connect-text"></p>
+        <div class="mail-row">
+          <code id="email-home" data-email></code>
+          <button class="btn ghost sm" type="button" data-copy="email-home">Copy address</button>
+        </div>
+        <div class="cta-row"><a class="btn" href="#contact">Send a message</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" data-page="about" hidden>
+    <div class="ph" style="padding-bottom:0">
+      <p class="eyebrow rv">About</p>
+      <h2 class="rv" tabindex="-1" data-focus id="c-about-title"></h2>
+    </div>
+    <div id="about-body" class="rv"></div>
+
+    <div class="block sr">
+      <h3>Education</h3>
+      <div id="education"></div>
+    </div>
+
+    <div class="block tb sr">
+      <h3>Toolbox</h3>
+      <p class="note"><span class="legend" id="c-toolbox-note"></span></p>
+      <dl class="skills" id="toolbox"></dl>
+    </div>
+
+    <div class="block sr">
+      <h3>Beyond the day job</h3>
+      <div class="facts" id="facts"></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="page" data-page="work" hidden>
+    <div class="ph">
+      <p class="eyebrow rv">Work</p>
+      <h2 class="rv" tabindex="-1" data-focus id="c-company"></h2>
+      <p class="sub rv" id="c-work-sub"></p>
+    </div>
+
+    <div class="tl rv">
+      <span class="tl-fill" aria-hidden="true"></span>
+      <ol id="timeline"></ol>
+    </div>
+
+    <div class="block">
+      <h3>Across both roles</h3>
+      <p class="note">The kinds of problems I have worked on. Open a row for the detail.</p>
+      <div class="accs" id="areas"></div>
+    </div>
+
+    <div class="block sr">
+      <div class="elsewhere">
+        <p class="eyebrow">Elsewhere</p>
+        <h3 class="el-title" id="c-elsewhere-title"></h3>
+        <p class="el-note" id="c-elsewhere"></p>
+        <div class="el-links" id="links"></div>
+        <div class="cta-row"><a class="btn inverse" data-resume target="_blank" rel="noopener">Download resume ↓</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="page" data-page="writing" hidden>
+    <div class="ph">
+      <p class="eyebrow rv">Writing</p>
+      <h2 class="rv" tabindex="-1" data-focus>Articles</h2>
+      <p class="sub rv" id="c-writing-sub"></p>
+    </div>
+    <div class="post-list rv" id="articles"></div>
+    <p class="writing-note rv" id="c-writing-note"></p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="page" data-page="projects" hidden>
+    <div class="ph">
+      <p class="eyebrow rv">Projects</p>
+      <h2 class="rv" tabindex="-1" data-focus>Things I built</h2>
+      <p class="sub rv" id="c-projects-sub"></p>
+    </div>
+    <div class="cards" id="projects"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" data-page="contact" hidden>
+    <div class="ph" style="padding-bottom:0">
+      <p class="eyebrow rv">Contact</p>
+      <h2 class="rv" tabindex="-1" data-focus>Say hello</h2>
+    </div>
+    <p class="contact-lead rv" id="c-contact-lead"></p>
+    <div class="mail-row rv">
+      <code id="email-text" data-email></code>
+      <button class="btn ghost sm" type="button" data-copy="email-text">Copy address</button>
+    </div>
+    <form id="contact-form" class="rv" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+      <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea></div>
+      <div class="form-foot">
+        <a class="btn" id="gmail-link" target="_blank" rel="noopener">Send via Gmail ↗</a>
+      </div>
+      <p class="status" id="form-status" role="status" aria-live="polite">This opens a Gmail draft with your message already filled in. Press Send there to deliver it.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong id="foot-name"></strong>
+    <span id="foot-tag"></span>
+    <p class="copy" id="foot-copy"></p>
+  </div>
+  <div>
+    <p class="fh">Pages</p>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR SITE HERE. Everything you read on the pages comes from this block.
+   - Text goes between quotation marks. Keep the commas and brackets as they are.
+   - To add an item to a list, copy one { ... } block, paste it after a comma, and change the words.
+     - Put an asterisk at the start of a toolbox item, like "*Java", to highlight that chip.
+   - Avoid a double quote " inside your text. Use an apostrophe ' instead.
+   ===================================================================== */
+var CONTENT = {
+  name: "Abhay Kumar Gupta",
+  email: "abhaykumar7007gupta@gmail.com",
+  resumeUrl: "https://drive.google.com/file/d/1LOK2hDDJibCDc47dcIPCRcXmWclwPhPQ/view?usp=sharing",
+
+  /* ---- Home ---- */
+  status: "Software Engineer at PhonePe, Bengaluru",
+  headline: "Backend engineer building dependable distributed systems.",
+  focus: ["Backend services", "Distributed systems", "Cloud", "AI"],   /* shown as chips under the headline */
+  lead: "I build workflow and data systems at work, write about how databases operate underneath, and put side projects together in my spare time.",
+  connect: {
+    title: "Let's connect.",
+    text: "Open to conversations about backend engineering, distributed systems and interesting roles."
+  },
+  footerTagline: "Backend services, distributed systems, cloud and AI.",
+  footerPlace: "Bengaluru, India",
+
+  /* ---- About ---- */
+  about: {
+    title: "Curious about what happens underneath",
+    paragraphs: [
+      "I'm a software engineer at PhonePe in Bengaluru. I graduated in 2025 from MS Ramaiah Institute of Technology with a B.E. in Computer Science, specializing in AI and ML.",
+      "I like understanding systems from the storage engine up, and I write about what I learn."
+    ],
+    toolboxNote: "Highlighted tools are the ones I use most in my work at PhonePe.",
+    toolbox: [
+      { group: "Languages", items: ["*Java", "C/C++", "Python", "JavaScript"] },
+      { group: "Data stores", items: ["*Aerospike", "*Apache HBase", "*Apache Pinot", "MongoDB", "MariaDB"] },
+      { group: "Messaging and tooling", items: ["*Kafka", "*RabbitMQ", "*Grafana", "Docker", "Dropwizard", "React.js"] },
+      { group: "Foundations", items: ["Distributed systems", "Database internals", "Transactions", "Replication", "Caching", "TLS and OAuth 2.0"] }
+    ],
+    facts: [
+      { label: "Contests", text: "Competitive programming, including ICPC Regionalist 2025. The details are in my resume." },
+      { label: "Community", text: "Core member of CodeRIT at MSRIT, running intra-college contests and setting problems for weekly and monthly rounds." }
+    ],
+    education: [
+      { school: "MS Ramaiah Institute of Technology", when: "2021 – 2025 · Bengaluru", degree: "B.E. in Computer Science, specialization in AI and ML" }
+    ]
+  },
+
+  /* ---- Work ---- */
+  work: {
+    company: "PhonePe",
+    subtitle: "From intern to engineer, building backend systems in Bengaluru.",
+    /* newest first. Add  current: true  to the role you are in now. */
+    timeline: [
+      { when: "Jul 2025 – Present", title: "Software Engineer", text: "Continuing at PhonePe as a full-time engineer, still on backend and data systems.", current: true },
+      { when: "Jan – Jun 2025", title: "Software Engineering Intern", text: "Where it started: joined PhonePe in January 2025 and began working on backend systems." }
+    ],
+    /* each area becomes an expandable row, closed until someone clicks it. */
+    areas: [
+      {
+        title: "Orchestration",
+        summary: "Running multi-step business flows reliably.",
+        details: ["Built a Java, JSON-driven workflow engine for BFSI onboarding and state-machine workflows. It supports synchronous, parallel and queue-based execution, with storage, caching and circuit breaking around it."],
+        tools: ["Java", "CompletableFuture", "RabbitMQ", "Aerospike", "Hystrix"]
+      },
+      {
+        title: "Audit event platform",
+        summary: "A multi-tenant, microservice-based store for audit events.",
+        details: [
+          "Worked on a platform for storing audit events, designed as microservices around Kafka and HBase. A client library pushes events to an ingestion service that publishes them to Kafka, and a separate consumer service reads from Kafka and writes them to HBase.",
+          "The platform is multi-tenant. Each client is onboarded as a tenant and gets its own public and private key pair, so event data is encrypted and decrypted per client.",
+          "Failed events are handled with retries and a dead-letter queue."
+        ],
+        tools: ["Kafka", "HBase", "Microservices", "Multi-tenancy", "Public-private key encryption"]
+      },
+      {
+        title: "Data platforms",
+        summary: "Registries and pipelines that keep data organized and flowing.",
+        details: [
+          "Worked on an Aerospike-backed schema registry, including a parent-child schema hierarchy for better organization.",
+          "Implemented Kafka ingestion for an RBAC-enabled Apache Pinot pipeline and helped decide indexing from schemas and query patterns."
+        ],
+        tools: ["Aerospike", "Kafka", "Apache Pinot"]
+      },
+      {
+        title: "Concurrency",
+        summary: "Making asynchronous code fast and traceable.",
+        details: ["Reduced method contention with ExecutorService and dedicated thread pools, and carried logging context across threads with MDC-based ThreadLocal propagation, which made logs easier to trace and debug."],
+        tools: ["ExecutorService", "Thread pools", "MDC", "ThreadLocal"]
+      },
+      {
+        title: "Observability",
+        summary: "Knowing when things break, and where.",
+        details: ["Introduced p95 and p99 latency and 4xx and 5xx metrics, and correlated them with event-ingestion rates to find the source of failures. Dashboards live in Grafana."],
+        tools: ["Grafana", "p95 / p99", "4xx / 5xx"]
+      }
+    ],
+    elsewhereTitle: "Find me around the web",
+    elsewhereNote: "Code, contests and writing live on these profiles. Problem counts, ratings and grades are in my resume.",
+    links: [
+      { label: "GitHub", url: "https://github.com/krAbhay001" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/abhay-kumar-gupta-407257256/" },
+      { label: "LeetCode", url: "https://leetcode.com/u/KR_ABHAY281/" },
+      { label: "CodeChef", url: "https://www.codechef.com/users/abhaykumar7007" },
+      { label: "Medium", url: "https://medium.com/@abhaykumar7007gupta" }
+    ]
+  },
+
+  /* ---- Writing: newest first. Copy one block to add an article. ---- */
+  writing: {
+    subtitle: "Long-form notes published on Medium. New topics are added as I write them.",
+    profileUrl: "https://medium.com/@abhaykumar7007gupta",
+    articles: [
+      {
+        title: "LSM Trees vs B-Trees: Decoding Database Storage Engines Trade-offs",
+        url: "https://medium.com/@abhaykumar7007gupta/lsm-trees-vs-b-trees-decoding-database-storage-engines-trade-offs-ecea17a7a1dc",
+        summary: "How log-structured merge trees and B-trees organize data on disk, and what each design gives up.",
+        date: ""   /* optional, for example "Nov 2026" */
+      }
+    ]
+  },
+
+  /* ---- Projects: copy one block to add a project. ---- */
+  projects: {
+    subtitle: "Two full-stack projects, both on React, Node.js and MongoDB.",
+    items: [
+      {
+        title: "E-commerce Application",
+        tags: ["React.js", "Node.js", "Express.js", "MongoDB"],
+        points: [
+          "Role-based access for users and administrators, covering product, order and user management.",
+          "Product filtering, pagination and CRUD operations for efficient product discovery."
+        ],
+        url: "https://github.com/krAbhay001/Ecommerce"
+      },
+      {
+        title: "Virtual Doctor Appointment Booking",
+        tags: ["React.js", "Node.js", "Express.js", "MongoDB"],
+        points: [
+          "Patients book appointments, and doctors view and manage patient records.",
+          "REST APIs on Node.js and Express.js, with MongoDB and Mongoose for persistent data.",
+          "JWT authentication, bcrypt password hashing, and file uploads with Multer and Cloudinary."
+        ],
+        url: "https://github.com/krAbhay001/Virtual-Doctor-Appointment-Booking-"
+      }
+    ]
+  },
+
+  /* ---- Contact ---- */
+  contactLead: "Want to talk about backend engineering, distributed systems or a role? Send me a note."
+};
+
+/* Look and feel switches. Change true to false to turn one off. */
+var SETTINGS = {
+  pointerLines: true   /* backdrop lines reach toward your cursor */
+};
+/* ===================== END OF THE PART YOU EDIT ===================== */
+
+(function () {
+  var root = document.documentElement;
+  var body = document.body;
+  var C = CONTENT;
+  var EMAIL = C.email;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function effective() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function $(id) { return document.getElementById(id); }
+  function setText(id, text) { var e = $(id); if (e) e.textContent = text; }
+  function openLink(a, url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; return a; }
+
+  /* ---------- build the pages from CONTENT ---------- */
+  setText("brand", C.name);
+  setText("c-status", C.status);
+  setText("c-statement", C.headline);
+  var fc = $("c-focus");
+  C.focus.forEach(function (t) { fc.appendChild(h("span", "chip core", t)); });
+  setText("c-lead", C.lead);
+  setText("c-connect-title", C.connect.title);
+  setText("c-connect-text", C.connect.text);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-email]"), function (e) { e.textContent = EMAIL; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-resume]"), function (a) { openLink(a, C.resumeUrl); });
+  setText("c-contact-lead", C.contactLead);
+  setText("foot-name", C.name);
+  setText("foot-tag", C.footerTagline);
+  setText("foot-copy", "© " + new Date().getFullYear() + " · " + C.footerPlace);
+
+  /* about */
+  setText("c-about-title", C.about.title);
+  var ab = $("about-body");
+  C.about.paragraphs.forEach(function (t) { ab.appendChild(h("p", "about-p", t)); });
+  setText("c-toolbox-note", C.about.toolboxNote);
+  var tb = $("toolbox");
+  C.about.toolbox.forEach(function (g) {
+    var d = h("div", "card tcard");
+    d.appendChild(h("dt", null, g.group));
+    var dd = h("dd", "chips");
+    g.items.forEach(function (it) {
+      var core = it.charAt(0) === "*";
+      dd.appendChild(h("span", "chip" + (core ? " core" : ""), core ? it.slice(1) : it));
+    });
+    d.appendChild(dd); tb.appendChild(d);
+  });
+  var fx = $("facts");
+  C.about.facts.forEach(function (f) {
+    var r = h("div", "fact"); r.appendChild(h("span", null, f.label)); r.appendChild(h("span", null, f.text)); fx.appendChild(r);
+  });
+  var ed = $("education");
+  C.about.education.forEach(function (e) {
+    var box = h("div", "edu"), top = h("div", "edu-top");
+    top.appendChild(h("h4", null, e.school)); top.appendChild(h("span", "meta", e.when));
+    box.appendChild(top); box.appendChild(h("p", null, e.degree)); ed.appendChild(box);
+  });
+
+  /* work */
+  setText("c-company", C.work.company);
+  setText("c-work-sub", C.work.subtitle);
+  var tl = $("timeline");
+  C.work.timeline.forEach(function (s) {
+    var li = h("li", "tl-item" + (s.current ? " now" : ""));
+    var dot = h("span", "tl-dot"); dot.setAttribute("aria-hidden", "true"); li.appendChild(dot);
+    var when = h("div", "tl-when", s.when);
+    if (s.current) when.appendChild(h("span", "badge", "Ongoing"));
+    li.appendChild(when); li.appendChild(h("h3", null, s.title)); li.appendChild(h("p", null, s.text));
+    tl.appendChild(li);
+  });
+  var areas = $("areas");
+  C.work.areas.forEach(function (a, i) {
+    var acc = h("div", "acc");
+    var btn = h("button", "acc-btn"); btn.type = "button";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "area-" + i);
+    btn.appendChild(h("span", "acc-t", a.title)); btn.appendChild(h("span", "acc-s", a.summary));
+    var ic = h("span", "acc-i"); ic.setAttribute("aria-hidden", "true"); btn.appendChild(ic);
+    var panel = h("div", "panel"); panel.id = "area-" + i;
+    var inn = h("div", "panel-in");
+    a.details.forEach(function (d) { inn.appendChild(h("p", null, d)); });
+    var chips = h("div", "chips");
+    a.tools.forEach(function (t) { chips.appendChild(h("span", "chip", t)); });
+    inn.appendChild(chips); panel.appendChild(inn); acc.appendChild(btn); acc.appendChild(panel); areas.appendChild(acc);
+  });
+  areas.addEventListener("click", function (e) {
+    var b = e.target.closest(".acc-btn"); if (!b) return;
+    var open = b.closest(".acc").classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  setText("c-elsewhere-title", C.work.elsewhereTitle);
+  setText("c-elsewhere", C.work.elsewhereNote);
+  var lk = $("links");
+  C.work.links.forEach(function (l) {
+    var a = openLink(h("a", null, l.label), l.url);
+    a.appendChild(h("span", null, "↗"));
+    lk.appendChild(a);
+  });
+
+  /* writing */
+  setText("c-writing-sub", C.writing.subtitle);
+  var ar = $("articles");
+  C.writing.articles.forEach(function (a) {
+    var link = openLink(h("a", "post card"), a.url);
+    link.appendChild(h("h3", null, a.title)); link.appendChild(h("p", null, a.summary));
+    link.appendChild(h("span", "meta", "Medium" + (a.date ? " · " + a.date : "") + " ↗"));
+    ar.appendChild(link);
+  });
+  var wn = $("c-writing-note");
+  wn.appendChild(document.createTextNode("More on "));
+  wn.appendChild(openLink(h("a", null, "my Medium profile"), C.writing.profileUrl));
+  wn.appendChild(document.createTextNode("."));
+
+  /* projects */
+  setText("c-projects-sub", C.projects.subtitle);
+  var pj = $("projects");
+  C.projects.items.forEach(function (p) {
+    var card = h("article", "card rv");
+    card.appendChild(h("h3", null, p.title));
+    card.appendChild(h("p", "tags", p.tags.join(" · ")));
+    var ul = h("ul", "bul");
+    p.points.forEach(function (t) { ul.appendChild(h("li", null, t)); });
+    card.appendChild(ul);
+    card.appendChild(openLink(h("a", "go", "View on GitHub ↗"), p.url));
+    pj.appendChild(card);
+  });
+
+  /* ---------- name, letter by letter ---------- */
+  var nameEl = $("name");
+  nameEl.setAttribute("aria-label", C.name);
+  var ci = 0;
+  C.name.split(" ").forEach(function (word, wi) {
+    if (wi) nameEl.appendChild(document.createTextNode(" "));
+    var w = h("span", "w"); w.setAttribute("aria-hidden", "true");
+    word.split("").forEach(function (c) {
+      var s = h("span", "ch", c); s.style.setProperty("--i", ci++); w.appendChild(s);
+    });
+    nameEl.appendChild(w);
+  });
+
+  /* ---------- living background ---------- */
+  var cv = $("net");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, nodes = [], packets = [], frame = 0, raf = 0, dark = false;
+  var mouse = { x: -9999, y: -9999 };
+  var col = { a: [37, 71, 208], b: [10, 151, 164] };
+  var LINK = 150;
+  var BLOBS = [
+    { x: .22, y: .28, sx: .00021, sy: .00017, p: 0, c: "a", r: .62 },
+    { x: .78, y: .62, sx: .00017, sy: .00023, p: 2, c: "b", r: .56 },
+    { x: .58, y: .12, sx: .00013, sy: .00019, p: 4, c: "a", r: .42 }
+  ];
+  function rgb(hex) {
+    hex = (hex || "").trim().replace("#", "");
+    if (hex.length === 3) hex = hex.split("").map(function (c) { return c + c; }).join("");
+    var n = parseInt(hex, 16);
+    if (isNaN(n)) return [37, 71, 208];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function readColors() {
+    var cs = getComputedStyle(root);
+    col.a = rgb(cs.getPropertyValue("--accent"));
+    col.b = rgb(cs.getPropertyValue("--accent2"));
+    dark = effective() === "dark";
+    if (reduce) draw();
+  }
+  function mk() {
+    var a = Math.random() * Math.PI * 2, s = 0.08 + Math.random() * 0.16;
+    return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 1.2 + Math.random() * 1.4 };
+  }
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    LINK = W < 520 ? 115 : 150;
+    var n = Math.max(20, Math.min(78, Math.round(W * H / 16000)));
+    while (nodes.length < n) nodes.push(mk());
+    nodes.length = n;
+    if (reduce) draw();
+  }
+  function update() {
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
+      if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
+      if (SETTINGS.pointerLines) {
+        var dx = n.x - mouse.x, dy = n.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 12100 && d2 > 1) { var d = Math.sqrt(d2); n.x += dx / d * 0.4; n.y += dy / d * 0.4; }
+      }
+    }
+    if (frame % 38 === 0 && packets.length < 7) {
+      var a = nodes[Math.floor(Math.random() * nodes.length)], start = Math.floor(Math.random() * nodes.length);
+      for (var k = 0; k < nodes.length; k++) {
+        var b = nodes[(start + k) % nodes.length];
+        if (b === a) continue;
+        var ex = a.x - b.x, ey = a.y - b.y;
+        if (ex * ex + ey * ey < LINK * LINK) { packets.push({ a: a, b: b, t: 0 }); break; }
+      }
+    }
+    for (var p = packets.length - 1; p >= 0; p--) { packets[p].t += 0.012; if (packets[p].t >= 1) packets.splice(p, 1); }
+  }
+  function draw() {
+    var i, j, a, b, dx, dy, d2;
+    var time = reduce ? 4200 : frame * 16.7;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, W, H);
+
+    /* colour fields */
+    if (dark) ctx.globalCompositeOperation = "lighter";
+    for (i = 0; i < BLOBS.length; i++) {
+      var bl = BLOBS[i];
+      var cx = W * (bl.x + 0.13 * Math.sin(time * bl.sx + bl.p));
+      var cy = H * (bl.y + 0.13 * Math.cos(time * bl.sy + bl.p * 1.3));
+      var R = Math.max(W, H) * bl.r, c = bl.c === "a" ? col.a : col.b;
+      var al = dark ? (bl.c === "a" ? 0.17 : 0.11) : (bl.c === "a" ? 0.2 : 0.17);
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, rgba(c, al)); g.addColorStop(1, rgba(c, 0));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+
+    /* network */
+    ctx.lineWidth = 1;
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      for (j = i + 1; j < nodes.length; j++) {
+        b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d2 = dx * dx + dy * dy;
+        if (d2 < LINK * LINK) {
+          ctx.strokeStyle = rgba(col.a, (1 - Math.sqrt(d2) / LINK) * 0.33);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (SETTINGS.pointerLines) {
+        dx = a.x - mouse.x; dy = a.y - mouse.y; d2 = dx * dx + dy * dy;
+        if (d2 < LINK * LINK) {
+          ctx.strokeStyle = rgba(col.b, (1 - Math.sqrt(d2) / LINK) * 0.7);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+    }
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      ctx.fillStyle = rgba(col.a, 0.1);
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r * 4.2, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = rgba(col.a, dark ? 0.9 : 0.7);
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
+    }
+    for (i = 0; i < packets.length; i++) {
+      var pk = packets[i];
+      for (var tr = 0; tr < 4; tr++) {
+        var tt = Math.max(0, pk.t - tr * 0.035), fade = Math.sin(Math.PI * pk.t);
+        ctx.fillStyle = rgba(col.b, (0.95 - tr * 0.22) * fade);
+        ctx.beginPath();
+        ctx.arc(pk.a.x + (pk.b.x - pk.a.x) * tt, pk.a.y + (pk.b.y - pk.a.y) * tt, 2.6 - tr * 0.4, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+  function loop() { frame++; update(); draw(); raf = requestAnimationFrame(loop); }
+  function startLoop() { if (!raf && !reduce && !document.hidden) raf = requestAnimationFrame(loop); }
+  function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  document.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stopLoop(); else startLoop(); });
+
+  /* ---------- theme ---------- */
+  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  resize(); readColors(); draw(); startLoop();
+  $("theme-toggle").addEventListener("click", function () {
+    var next = effective() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    readColors();
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", readColors);
+  }
+
+  /* ---------- scroll progress ---------- */
+  var bar = $("bar"), ticking = false;
+  function updateBar() {
+    var hh = document.documentElement.scrollHeight - window.innerHeight;
+    var k = hh > 0 ? window.scrollY / hh : 0;
+    bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, k)) + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(updateBar); } }, { passive: true });
+
+  /* ---------- pages (hash routes) ---------- */
+  var PAGES = ["home", "about", "work", "writing", "projects", "contact"];
+  var pages = {}, current = null, first = true;
+  Array.prototype.forEach.call(document.querySelectorAll(".page"), function (p) { pages[p.getAttribute("data-page")] = p; });
+  var navLinks = document.querySelectorAll(".nav a");
+
+  function show(name) {
+    if (name === current) return;
+    current = name;
+    PAGES.forEach(function (n) { pages[n].hidden = n !== name; });
+    var p = pages[name];
+    var rv = p.querySelectorAll(".rv");
+    for (var i = 0; i < rv.length; i++) rv[i].style.setProperty("--d", Math.min(i * 80, 600) + "ms");
+    p.classList.remove("enter"); void p.offsetWidth; p.classList.add("enter");
+    Array.prototype.forEach.call(navLinks, function (a) {
+      if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    body.setAttribute("data-page", name);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    if (!first) { var hd = p.querySelector("[data-focus]"); if (hd) hd.focus({ preventScroll: true }); }
+    first = false;
+    updateBar();
+  }
+  function route() {
+    var hs = (location.hash || "").replace(/^#/, "");
+    show(PAGES.indexOf(hs) >= 0 ? hs : "home");
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  /* ---------- copy address ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+    var target = $(btn.getAttribute("data-copy"));
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(target);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    btn.addEventListener("click", function () {
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy address"; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL).then(done, function () { selectIt(); btn.textContent = "Press Ctrl+C"; });
+      } else { selectIt(); btn.textContent = "Press Ctrl+C"; }
+    });
+  });
+
+  /* ---------- contact: opens a Gmail draft with the message filled in ---------- */
+  var form = $("contact-form");
+  var status = $("form-status");
+  var FIRST = C.name.split(" ")[0];
+  function field(id) { return $(id).value.trim(); }
+  function compose() {
+    var nm = field("f-name"), from = field("f-email"), msg = field("f-msg");
+    var sign = [nm, from].filter(Boolean).join("\n");
+    return {
+      msg: msg,
+      subject: "Portfolio enquiry" + (nm ? " from " + nm : ""),
+      text: "Hi " + FIRST + ",\n\n" + msg + "\n\n" + (sign ? "Regards,\n" + sign : "Thanks.")
+    };
+  }
+  function refresh() {
+    var m = compose();
+    $("gmail-link").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) +
+      "&su=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.text);
+  }
+  form.addEventListener("input", refresh);
+  refresh();
+  $("gmail-link").addEventListener("click", function (e) {
+    if (!compose().msg) { e.preventDefault(); status.textContent = "Write a short message first."; $("f-msg").focus(); return; }
+    status.textContent = "If Gmail opened, press Send there. If it did not, email me at " + EMAIL + ".";
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.textContent = "Press Send via Gmail to open your draft.";
+  });
+})();
+</script>
